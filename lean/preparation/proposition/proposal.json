@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every even natural number $n$",
+      "id": "even-natural-domain",
+      "lean_fragment": "∀ n : ℕ, Even n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $a(n)=[x^{\\lfloor 15n/2\\rfloor}](1+x+\\cdots+x^{15})^n$, with coefficients in $\\mathbb{N}$.",
+      "id": "central-coefficient",
+      "lean_fragment": "(((∑ j ∈ range 16, (X : ℕ[X]) ^ j) ^ n).coeff (15 * n / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the central coefficient $a(n)$ is positive",
+      "id": "coefficient-positivity",
+      "lean_fragment": "0 < (((∑ j ∈ range 16, (X : ℕ[X]) ^ j) ^ n).coeff (15 * n / 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\nu_2(a(n))=s_2(15n/2).$$ Equivalently, $2^{s_2(15n/2)}$ divides $a(n)$ and $2^{s_2(15n/2)+1}$ does not divide it.",
+      "id": "exact-binary-valuation",
+      "lean_fragment": "padicValNat 2 (((∑ j ∈ range 16, (X : ℕ[X]) ^ j) ^ n).coeff (15 * n / 2)) =\n      (Nat.digits 2 (15 * n / 2)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The case $n=0$ is included, with $a(0)=1$ and $s_2(0)=0$.",
+      "id": "zero-index",
+      "lean_fragment": "∀ n : ℕ, Even n →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc70aed4bee1951bd19d20c8691c768381143101",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target uses the literal coefficient of the sixteen-term polynomial power and states positivity and the exact binary valuation for all even natural indices, including zero.",
+      "credit": "Sajid Khan Hussain presents the conjecture in OEIS A402341 revision 13 and reports verification through 1500. The fixed TrureTuring theorem D5.S3.Combinatorics.BinomialBases.HussainA402341CentralCoefficientValuation.result proves the complete assertion.",
+      "motivation": "The conjecture determines the exact power of two dividing a central coefficient at every even index. This refines the entry’s parity information on that domain.",
+      "statement": "Prove that for every even natural number $n$, the central coefficient $a(n)$ is positive and $$\\nu_2(a(n))=s_2(15n/2).$$ Equivalently, $2^{s_2(15n/2)}$ divides $a(n)$ and $2^{s_2(15n/2)+1}$ does not divide it. The case $n=0$ is included, with $a(0)=1$ and $s_2(0)=0$.",
+      "title": "Hussain’s OEIS A402341 conjecture on the 2-adic valuation of even central coefficients"
+    },
+    "zh": {
+      "contribution": "Lean 命题选取十六项多项式幂的中央系数，对包括零在内的所有偶数自然数下标断言系数为正且具有指定的二进赋值。",
+      "credit": "Sajid Khan Hussain 在 OEIS A402341 第 13 版提出猜想并报告验证至 1500。固定版本的 TrureTuring 声明 D5.S3.Combinatorics.BinomialBases.HussainA402341CentralCoefficientValuation.result 给出全范围证明。",
+      "motivation": "猜想精确确定了每个偶数下标的中央系数中因子二的最高幂，在该范围内细化了原条目的奇偶性判别。",
+      "statement": "证明对每个偶数自然数 $n$，中央系数 $a(n)$ 为正，并且 $$\\nu_2(a(n))=s_2(15n/2).$$ 等价地，$2^{s_2(15n/2)}$ 整除 $a(n)$，而 $2^{s_2(15n/2)+1}$ 不整除 $a(n)$。其中包括 $n=0$，此时 $a(0)=1$ 且 $s_2(0)=0$。",
+      "title": "Hussain 的 OEIS A402341 偶数下标中央系数二进赋值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133613-EC37-hussain-a402341-even-central-coefficient-valuation",
+  "review_scope": {
+    "boundary_cases": "Zero is an even sequence index with central degree zero and coefficient one. The valuation of one and the binary digit sum of zero are both zero.",
+    "correspondence": {
+      "conclusion": "The natural central coefficient is positive and its valuation at two equals the number of ones in the binary expansion of 15n/2.",
+      "correspondence": "The Lean range is 0 through 15, the coefficient degree uses natural division, and padicValNat 2 and the sum of Nat.digits 2 express the two sides of the exact equality.",
+      "definitions": "The entry’s title, FORMULA and EXAMPLE select the coefficient at floor(15n/2) of the nth power of the geometric polynomial from x^0 through x^15. The A000120 link defines the binary ones count.",
+      "hypotheses": "The statement assumes that n is an even natural index. OFFSET 0,3 starts the sequence at zero. Verification through 1500 is evidence cited in the source.",
+      "reviewer": "site-review-9lgn959s3lw5Uz1Wbex_O_1zZuvujcPbVJT60huQXvo",
+      "scope": "This records the sole conjecture in the OEIS entry, for even indices of the specific sixteen-term geometric polynomial. The published parity criterion has its own proof in COMMENTS.",
+      "source_statement": "OEIS A402341 revision 13, COMMENTS at archived HTML line 204, conjectures that the binary valuation of a(n) equals A000120(15n/2) for every even index."
+    },
+    "dependencies": "The frozen target imports Mathlib for polynomials, finite sums, parity, natural division, padicValNat and binary digits. The separate proof candidate imports the fixed TrureTuring result.",
+    "domains": "The index and coefficient are natural numbers. The polynomial is in ℕ[X]. The exponent of two is taken on a positive coefficient, and the digit sum takes a nonnegative integer.",
+    "nonvacuity": "Zero and two both satisfy Even n. The entry lists a(0) = 1 and calculates a(2) = 16, giving two positive coefficients in the stated domain.",
+    "preparer": "site-publication-cc70aed4bee1951bd19d20c8691c768381143101",
+    "reviewer": "site-review-9lgn959s3lw5Uz1Wbex_O_1zZuvujcPbVJT60huQXvo",
+    "source_sha256": "211a0f5b6234b9110d674c9106f9d47337743acdcab3695c1df1f90f19160641",
+    "target_digest": "05fb996810a8ee7df45cceac28cc9568696a9279fc16c1466b849717f131f2ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sajid Khan Hussain"
+    ],
+    "locator": "A402341, revision 13, COMMENTS (%C), paragraph beginning “Conjecture: for even n” (archived HTML line 204). OFFSET, FORMULA and EXAMPLE specify the central degree and indexing.",
+    "path": "README.md",
+    "prior_credit": "Sajid Khan Hussain’s OEIS A402341 entry presents the valuation as a conjecture and reports verification through n <= 1500. The TrureTuring formalization at the cited revision proves positivity and the exact valuation throughout the conjecture’s full domain.",
+    "revision": "cc70aed4bee1951bd19d20c8691c768381143101",
+    "sha256": "211a0f5b6234b9110d674c9106f9d47337743acdcab3695c1df1f90f19160641"
+  },
+  "source_digest": "211a0f5b6234b9110d674c9106f9d47337743acdcab3695c1df1f90f19160641",
+  "sources": {
+    "README.md": {
+      "sha256": "211a0f5b6234b9110d674c9106f9d47337743acdcab3695c1df1f90f19160641"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Finset\nopen scoped BigOperators Nat\n\n/-- OEIS A402341, COMMENTS, for every even index including zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Even n →\n    0 < (((∑ j ∈ range 16, (X : ℕ[X]) ^ j) ^ n).coeff (15 * n / 2)) ∧\n    padicValNat 2 (((∑ j ∈ range 16, (X : ℕ[X]) ^ j) ^ n).coeff (15 * n / 2)) =\n      (Nat.digits 2 (15 * n / 2)).sum\n",
+    "state": "preparing",
+    "target_digest": "05fb996810a8ee7df45cceac28cc9568696a9279fc16c1466b849717f131f2ce"
+  },
+  "target_id": "proposition"
+}

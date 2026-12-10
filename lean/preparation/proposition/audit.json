@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS OFFSET starts the sequence at zero. Lean includes zero, and Even 0 holds.",
+      "clause": "even-natural-domain",
+      "conclusion": "The arrow from Even n governs both positivity and the valuation equality in the resulting conjunction.",
+      "definitions": "Even n expresses that the natural index is twice a natural number, as in the OEIS phrase “for even n”.",
+      "dependencies": "The index type and its parity predicate are provided by Mathlib. The target uses one fixed polynomial for all indices.",
+      "hypotheses": "Evenness is the sole Lean premise. The source’s finite verification bound gives computational evidence for the universal conjecture.",
+      "nonvacuity": "Both zero and two satisfy the index premise. The source explicitly computes the second central coefficient as sixteen.",
+      "quantifiers": "The statement ranges universally over natural indices and corresponds to the binder ∀ n : ℕ.",
+      "scope_and_credit": "OEIS A402341 COMMENTS, archived HTML line 204, contains Hussain’s quantifier. TrureTuring result lines 289–292 use the same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree is zero at n = 0, and the polynomial power is then one. The source’s odd-index example illustrates the floor convention.",
+      "clause": "central-coefficient",
+      "conclusion": "The identical coefficient appears as the subject of positivity and as the argument of padicValNat 2.",
+      "definitions": "Finset.range 16 sums powers X^0 through X^15 in ℕ[X]. Raising that sum to n and applying coeff selects the degree in the manuscript.",
+      "dependencies": "The polynomial operations and finite range come from Mathlib. The coefficient uses the variable X over natural coefficients.",
+      "hypotheses": "Natural division by 2 implements the floor of 15n/2. Under Even n the quotient in the valuation formula is integral.",
+      "nonvacuity": "EXAMPLE gives the coefficient of x^15 in the square as sixteen, consistent with the Lean coefficient at index two.",
+      "quantifiers": "The coefficient formula is defined on every natural index. The outer evenness hypothesis restricts the valuation claim.",
+      "scope_and_credit": "The OEIS entry title, FORMULA and PROG identify the geometric power and central degree. EXAMPLE gives the degrees for indices two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the constant coefficient of the zeroth power is one, so the strict inequality holds.",
+      "clause": "coefficient-positivity",
+      "conclusion": "Lean states 0 < coeff as the first conjunct, making the domain of the valuation explicit in the formal proposition.",
+      "definitions": "The inequality compares zero with the literal natural-number coefficient of the degree specified by the source.",
+      "dependencies": "Each monomial has coefficient one in the geometric polynomial. Natural polynomial coefficients add the monomial contributions.",
+      "hypotheses": "A positive input is the domain of the valuation described in the assumptions. Lean establishes positivity in the conclusion.",
+      "nonvacuity": "For an even index, choose exponent 15 in half the factors and exponent 0 in the rest. This contributes one to the central coefficient.",
+      "quantifiers": "Positivity is asserted for each even natural n, under the same quantifier and parity premise as the valuation equality.",
+      "scope_and_credit": "Positivity makes explicit the valuation domain used in Hussain’s conjecture. It is also the first assertion of TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the valuation of one and the binary digit sum of zero are both zero. This gives exact divisibility by one.",
+      "clause": "exact-binary-valuation",
+      "conclusion": "For positive a(n), the equality states divisibility by 2 to the indicated exponent and failure at the next exponent.",
+      "definitions": "padicValNat 2 is the exponent of two in the positive coefficient. Summing binary digits counts ones, which A000120 specifies.",
+      "dependencies": "Mathlib supplies padicValNat and Nat.digits. The OEIS link’s A000120 description identifies the digit sum with the number of ones.",
+      "hypotheses": "Even n makes the argument 15n/2 integral. The first conjunct gives the positivity used by the mathematical valuation definition.",
+      "nonvacuity": "At n = 2, the reported coefficient sixteen has valuation four, and the binary expansion of fifteen has four ones.",
+      "quantifiers": "The equality is asserted at every even natural n and uses the same n in both the coefficient and the digit sum.",
+      "scope_and_credit": "The equality is the conjecture in OEIS COMMENTS line 204. TrureTuring result proves it on the full even domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET 0,3 fixes the initial index and the first term is one. PROG independently handles n = 0 by returning one.",
+      "clause": "zero-index",
+      "conclusion": "At zero the Lean conjunction specializes to positivity of one and the equality of its binary valuation to the digit sum of zero.",
+      "definitions": "At zero the central degree is zero. The zeroth polynomial power has constant coefficient one and zero has binary digit sum zero.",
+      "dependencies": "This boundary case uses the zeroth-power identity, the constant coefficient of one, and the binary digit sum at zero.",
+      "hypotheses": "The only index hypothesis is evenness, and zero is twice zero. The computed coefficient is positive.",
+      "nonvacuity": "Zero gives a concrete admissible index whose computed coefficient and valuation are defined and meet both assertions.",
+      "quantifiers": "Zero belongs to the universally quantified type ℕ and satisfies the premise Even n.",
+      "scope_and_credit": "The OEIS offset and listed first term support the boundary convention. The fixed upstream theorem explicitly includes zero in its description.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8991ce0f7979bff26f15d9f3d6f4fba9ad358ff9deff6a62fcf5af58596408f8",
+  "repository": "lean4human/L4H-20261210-133613-EC37-hussain-a402341-even-central-coefficient-valuation",
+  "reviewer_operation": "site-review-9lgn959s3lw5Uz1Wbex_O_1zZuvujcPbVJT60huQXvo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry has one explicitly posed conjecture in COMMENTS, line 204. Its title, OFFSET, FORMULA, EXAMPLE and PROG fix the coefficient and zero indexing. The audit covers every even natural index, coefficient extraction, positivity needed for the valuation, the exact binary digit-sum equality, and the zero boundary. The reported verification range is empirical evidence. The surrounding parity proof and the stated formulas have their own content and introduce no additional open subquestion.",
+  "source_digest": "211a0f5b6234b9110d674c9106f9d47337743acdcab3695c1df1f90f19160641",
+  "target_id": "proposition"
+}
