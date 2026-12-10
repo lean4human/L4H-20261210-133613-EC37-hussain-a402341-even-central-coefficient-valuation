@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133613-EC37-hussain-a402341-even-central-coefficient-valuation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every even natural number $n$, the central coefficient $a(n)$ is positive and $$\\nu_2(a(n))=s_2(15n/2).$$ Equivalently, $2^{s_2(15n/2)}$ divides $a(n)$ and $2^{s_2(15n/2)+1}$ does not divide it. The case $n=0$ is included, with $a(0)=1$ and $s_2(0)=0$.",
+          "title": "Hussain’s OEIS A402341 conjecture on the 2-adic valuation of even central coefficients",
+          "value": "The conjecture determines the exact power of two dividing every even-indexed central coefficient of powers of the geometric polynomial with sixteen terms. For positive even indices the valuation is positive, refining the entry’s parity criterion."
+        },
+        "zh": {
+          "statement": "证明对每个偶数自然数 $n$，中央系数 $a(n)$ 为正，并且 $$\\nu_2(a(n))=s_2(15n/2).$$ 等价地，$2^{s_2(15n/2)}$ 整除 $a(n)$，而 $2^{s_2(15n/2)+1}$ 不整除 $a(n)$。其中包括 $n=0$，此时 $a(0)=1$ 且 $s_2(0)=0$。",
+          "title": "Hussain 的 OEIS A402341 偶数下标中央系数二进赋值猜想",
+          "value": "该猜想精确确定了由十六项等比多项式的幂得到的所有偶数下标中央系数中因子 2 的最高幂。特别是正偶数下标的赋值为正，细化了原条目的奇偶性判别。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sajid Khan Hussain"
+        ],
+        "locator": "A402341, revision 13, COMMENTS (%C), paragraph beginning “Conjecture: for even n” (archived HTML line 204). OFFSET, FORMULA and EXAMPLE specify the central degree and indexing.",
+        "path": "README.md",
+        "prior_credit": "Sajid Khan Hussain’s OEIS A402341 entry presents the valuation as a conjecture and reports verification through n <= 1500. The TrureTuring formalization at the cited revision proves positivity and the exact valuation throughout the conjecture’s full domain.",
+        "revision": "cc70aed4bee1951bd19d20c8691c768381143101",
+        "sha256": "211a0f5b6234b9110d674c9106f9d47337743acdcab3695c1df1f90f19160641"
+      },
+      "state": "preparing",
+      "target_digest": "05fb996810a8ee7df45cceac28cc9568696a9279fc16c1466b849717f131f2ce"
+    }
+  }
 }
